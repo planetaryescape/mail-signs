@@ -136,10 +136,7 @@ fn plain(text: &str) -> String {
                 } else if !low.ends_with(' ') {
                     low.push(' ');
                 }
-            } else if c.is_alphanumeric()
-                || matches!(c, '£' | '€' | '©')
-                || is_mark(c)
-            {
+            } else if c.is_alphanumeric() || matches!(c, '£' | '€' | '©') || is_mark(c) {
                 low.extend(c.to_lowercase());
             } else if !low.ends_with(' ') {
                 low.push(' ');

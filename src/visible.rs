@@ -223,10 +223,13 @@ fn is_clipped_empty(value: &str) -> bool {
         .and_then(|rest| rest.strip_suffix(')'))
     {
         let mut count = 0usize;
-        let all_zero = inner.split([',', ' ']).filter(|p| !p.is_empty()).all(|part| {
-            count += 1;
-            is_zero(part)
-        });
+        let all_zero = inner
+            .split([',', ' '])
+            .filter(|p| !p.is_empty())
+            .all(|part| {
+                count += 1;
+                is_zero(part)
+            });
         return count == 4 && all_zero;
     }
     value == "inset(50%)" || value == "inset(100%)"
@@ -308,8 +311,7 @@ fn inspect_structural(name: &str, tag: &str, page: &mut HtmlPage) {
     match name {
         "a" if contains_ignoring_case(tag, "href") => {
             for (attr, value) in attributes(tag) {
-                if attr == "href"
-                    && (value.starts_with("http://") || value.starts_with("https://"))
+                if attr == "href" && (value.starts_with("http://") || value.starts_with("https://"))
                 {
                     page.links += 1;
                     if !page.has_unsubscribe_link
@@ -329,9 +331,9 @@ fn inspect_structural(name: &str, tag: &str, page: &mut HtmlPage) {
         "img" if contains_ignoring_case(tag, "width") && contains_ignoring_case(tag, "height") => {
             let attrs = attributes(tag);
             let is_one = |key: &str| {
-                attrs.iter().any(|(k, v)| {
-                    k == key && matches!(v.trim_end_matches("px"), "0" | "1")
-                })
+                attrs
+                    .iter()
+                    .any(|(k, v)| k == key && matches!(v.trim_end_matches("px"), "0" | "1"))
             };
             if is_one("width") && is_one("height") {
                 page.tracking_pixels += 1;

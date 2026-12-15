@@ -54,10 +54,9 @@ impl<'a> Page<'a> {
             .iter()
             .map(|line| lexicon.read(&text[line.clone()]))
             .collect();
-        let subject = if lines
-            .first()
-            .is_some_and(|first| first.start == 0 && first.end >= subject_end && first.end <= subject_end + 1)
-        {
+        let subject = if lines.first().is_some_and(|first| {
+            first.start == 0 && first.end >= subject_end && first.end <= subject_end + 1
+        }) {
             by_line[0].cues
         } else if subject_end == 0 {
             Cues::default()
