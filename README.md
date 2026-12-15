@@ -1,3 +1,6 @@
+> [!NOTE]
+> This crate moved to [`planetaryescape/mxr/packages/mail-signs`](https://github.com/planetaryescape/mxr/tree/main/packages/mail-signs) and publishes independently to [crates.io/crates/mail-signs](https://crates.io/crates/mail-signs). This repository is archived.
+
 # mail-signs
 
 Describes what stands around a value in an email: its line, the words near it,
